@@ -169,6 +169,8 @@ do list(path:"metadata.oai_dc:dc.dc:creator","var":"$i")
 end
 add_field("creator[].*.type", "Person")
 
+replace_all("creator[].*.name","(.+), (.+)", "$2 $1")
+
 # ------ keywords------
 
 do list(path:"metadata.oai_dc:dc.dc:subject","var":"$i")
