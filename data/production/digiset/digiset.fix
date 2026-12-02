@@ -54,7 +54,7 @@ add_field("license.id", "https://creativecommons.org/licenses/by/4.0/")
 copy_field("meta.oer_pubdate","datePublished")
 
 #---- inLanguage---- always en
-add_field("inLaguage[].$append","en")
+add_field("inLanguage[].$append","en")
 
 
 # ---encoding----# only text
