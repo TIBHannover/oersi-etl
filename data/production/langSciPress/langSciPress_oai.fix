@@ -65,6 +65,10 @@ do list(path: "metadata.oai_dc:dc.dc:identifier", "var":"$i")
   end
 end
 
+# unless any_contain("metadata.oai_dc:dc.dc:identifier*.value","zenodo")
+#   reject()
+# end
+
 # Fetch backup doi
 
 do list(path: "metadata.oai_dc:dc.dc:relation", "var":"$i")
@@ -73,15 +77,15 @@ do list(path: "metadata.oai_dc:dc.dc:relation", "var":"$i")
   end
 end
 
-unless exists("@doi")
-  copy_field("@doiRel","@doi")
-end
+# unless exists("@doi")
+#   copy_field("@doiRel","@doi")
+# end
 
 # Clean ids
 
 replace_all("isbn[].*","-","")
 
-replace_all("@doi","10.5281/10.5281/","10.5281/")
+# replace_all("@doi","10.5281/10.5281/","10.5281/")
 
 replace_all("id","index.php/LangSci-Press/","")
 replace_all("id","LangSci-Press/","")
@@ -98,7 +102,6 @@ copy_field("csv_id","license.id")
 lookup("license.id","license")
 replace_all("license.id","  "," ")
 lookup("license.id","licensemap")
-
 copy_field("csv_id","@isbnTest")
 lookup("@isbnTest","isbnTest")
 
@@ -186,7 +189,14 @@ add_field("publisher[].*.type", "Organization")
 
 # ------ encoding --- 
 
-## TODO: if info is provided, but there seems to be no static link
+add_array("encoding[]")
+do list(path:"metadata.oai_dc:dc.dc:relation","var":"$i")
+  unless any_equal("$i.value","10.5281/")
+    copy_field("$i.value", "encoding[].$append.contentUrl")
+    add_field("encoding[].$last.encodingFormat","application/pdf")    
+    add_field("encoding[].$last.type", "MediaObject")
+  end
+end
 
 # ---------------conditionsOfAccess----------------------------------
 add_field("conditionsOfAccess.id","http://w3id.org/kim/conditionsOfAccess/no_login") 
