@@ -47,7 +47,7 @@ dependencies {
     implementation 'org.metafacture:metafacture-csv:9.1.0'
     // Required after upgrade to Gradle 7.2 in metafacture-fix:
     // (TODO: avoid RecognitionException/Flux.main in ETL.java)
-    implementation "org.antlr:antlr-runtime:3.2"
+    implementation "org.antlr:antlr-runtime:3.5.3"
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.23.0'
     implementation 'com.github.erosb:everit-json-schema:1.14.6'
     implementation 'org.slf4j:slf4j-api:2.0.20'
